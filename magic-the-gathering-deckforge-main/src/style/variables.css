@@ -1,0 +1,223 @@
+@theme {
+  --color-slate-800: rgb(30 41 59);
+  --color-slate-900: rgb(15 23 42);
+
+  /* Font families
+     Tailwind v4's font namespace is --font-*, NOT --font-family-*. Using the
+     v3-style --font-family-* keys silently left `font-serif` resolving to
+     Tailwind's built-in Georgia stack, so Playfair Display never propagated.
+     These keys generate the `font-sans` / `font-serif` utilities. */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+
+  /* ── Typographic Scale ─────────────────────────────────
+     Semantic display/heading/body/caption rungs. Tailwind v4 reads the
+     --text-* namespace, so each key generates a `text-<name>` utility with
+     its paired line-height and tracking. Adds to (does not replace) the
+     built-in text-xs…text-9xl scale. */
+  --text-display: 1.875rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.02em;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.01em;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.02em;
+
+  /* ── Liquid-glass surface material ─────────────────────
+     Subtle glassmorphism: a translucent fill + hairline border designed to
+     sit over a backdrop-blur. Fills stay high-opacity (~0.8) so text keeps
+     AA contrast in both themes. Pair with a --shadow-* elevation. */
+  --glass-blur: 16px;
+  --glass-fill-light: rgb(255 255 255 / 0.8);
+  --glass-fill-dark: rgb(15 23 42 / 0.8);
+  --glass-border-light: rgb(255 255 255 / 0.55);
+  --glass-border-dark: rgb(255 255 255 / 0.08);
+
+  /* Harmonious and Theme Colors */
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+  --color-secondary: var(--color-gray-500);
+  --color-secondary-hover: var(--color-gray-600);
+  --color-success: var(--color-green-600);
+  --color-success-hover: var(--color-green-700);
+  --color-danger: var(--color-red-600);
+  --color-danger-hover: var(--color-red-700);
+  --color-warning: var(--color-amber-600);
+  --color-warning-hover: var(--color-amber-700);
+
+  /* ── Z-Index Scale ─────────────────────────────────────
+     Use these named layers to prevent stacking conflicts.
+     Always reference a variable instead of a raw number.
+  ─────────────────────────────────────────────────────── */
+  --z-base:     0;     /* Normal document flow              */
+  --z-raised:   10;    /* Card hover lifts, active list items */
+  --z-sticky:   100;   /* Sticky header                     */
+  --z-backdrop: 100;   /* Full-screen click-outside backdrop */
+  --z-dropdown: 110;   /* Dropdowns, tooltips, context menus */
+  --z-modal:    200;   /* Profile menu, side panels         */
+  --z-overlay:  250;   /* Modal overlays (dim bg)           */
+  --z-dialog:   300;   /* Alert/Confirm dialogs             */
+  --z-toast:    400;   /* Toast notifications (always on top) */
+  --z-header:   150;   /* Sticky app header (above page content/dropdowns, BELOW modal overlays so backdrops dim it; its own dropdowns stack inside the header's context) */
+  --z-preview:  9999;  /* Floating card preview             */
+
+  /* The playtest simulator is a full-screen takeover that opens its
+     own stacking context. The two layers below order elements *inside*
+     that context relative to each other, not to the global scale above. */
+  --z-playtest:        99999; /* Fullscreen playtest simulator overlay */
+  --z-playtest-dialog: 3000;  /* Prompts / pile explorer inside playtest */
+  --z-playtest-menu:   3100;  /* Context menus inside playtest         */
+
+  /* Spacing Scale (8px base)
+     Named --space-, not --spacing-: Tailwind v4 treats any --spacing-KEY
+     inside @theme as an override of its built-in named size scale, shared by
+     width, height, max-width, max-height, min-width, min-height, padding,
+     margin, gap, and inset utilities. Using --spacing-xs/sm/md/lg/xl/2xl here
+     silently broke max-w-sm and max-w-lg (resolved to 8px/24px instead of the
+     Tailwind defaults 24rem/32rem). */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Elevation / Shadow Scale ──────────────────────────
+     Premium layered elevations: each rung stacks a tight contact
+     shadow with a softer ambient spread, tinted with slate-950
+     (15 23 42) instead of pure black for a cooler, less muddy feel.
+     These override Tailwind's built-in shadow-* utilities. */
+  --shadow-xs:   0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm:   0 1px 2px 0 rgb(15 23 42 / 0.05), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-base: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 2px 4px 0 rgb(15 23 42 / 0.06);
+  --shadow-md:   0 2px 4px -1px rgb(15 23 42 / 0.05), 0 4px 8px -1px rgb(15 23 42 / 0.07), 0 8px 16px -2px rgb(15 23 42 / 0.05);
+  --shadow-lg:   0 2px 4px -1px rgb(15 23 42 / 0.04), 0 8px 16px -3px rgb(15 23 42 / 0.08), 0 16px 32px -4px rgb(15 23 42 / 0.08);
+  --shadow-xl:   0 4px 8px -2px rgb(15 23 42 / 0.05), 0 12px 24px -4px rgb(15 23 42 / 0.09), 0 24px 48px -6px rgb(15 23 42 / 0.11);
+  --shadow-2xl:  0 8px 16px -4px rgb(15 23 42 / 0.07), 0 24px 48px -8px rgb(15 23 42 / 0.13), 0 40px 80px -12px rgb(15 23 42 / 0.15);
+}
+
+/* ── Motion tokens ──────────────────────────────────────────
+   Shared easings for the interaction layer: hover/press/focus states,
+   ripple, and modal/drawer enter-exit transitions. Paired with the
+   --transition-fast/base durations above (e.g. `transition: transform
+   150ms var(--ease-out)`). Kept outside @theme deliberately: Tailwind
+   v4 reserves the --ease-* namespace to generate/override its own
+   ease-in/out/in-out utilities, and ease-out is already used widely
+   across this codebase (layout.css, CardItem, DeckActionBar) for
+   unrelated Tailwind-default-curve animations — folding our custom
+   curve into @theme would silently reshape all of those too.
+   JS exit-transition hooks (useDismissTransition, useMountTransition)
+   default their setTimeout delay to 150ms to match --transition-fast
+   — keep those in sync by hand if either value changes. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-ish: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Data-viz chart tokens ──────────────────────────────────
+   Consumed by src/components/stats/chartTheme.ts as var(--chart-*)
+   strings, passed straight into Recharts fill/stroke props (SVG
+   presentation attributes resolve CSS custom properties, so charts
+   re-theme automatically with the html.dark toggle — no JS branching
+   needed). Values follow the dataviz skill's reference palette;
+   see docs/DESIGN_TOKENS.md for the categorical/sequential/mana
+   assignment rationale. Kept outside @theme since these aren't
+   Tailwind utility namespaces, just runtime custom properties. */
+:root {
+  --chart-surface: #fcfcfb;
+  --chart-text-primary: #0b0b0b;
+  --chart-text-secondary: #52514e;
+  --chart-text-muted: #898781;
+  --chart-grid: #e1e0d9;
+  --chart-axis: #c3c2b7;
+
+  /* Fixed-order categorical series (never cycled/reassigned by rank) */
+  --chart-series-1: #2a78d6; /* blue */
+  --chart-series-2: #1baf7a; /* aqua */
+  --chart-series-3: #eda100; /* yellow */
+  --chart-series-4: #008300; /* green */
+  --chart-series-5: #4a3aa7; /* violet */
+  --chart-series-6: #e34948; /* red */
+  --chart-series-7: #e87ba4; /* magenta */
+  --chart-series-8: #eb6834; /* orange */
+
+  /* Sequential/ordinal blue ramp — low -> high magnitude */
+  --chart-sequential-1: #86b6ef;
+  --chart-sequential-2: #3987e5;
+  --chart-sequential-3: #1c5cab;
+  --chart-sequential-4: #0d366b;
+
+  /* Status palette — reserved, never reused as a generic series */
+  --chart-status-good: #0ca30c;
+  --chart-status-warning: #fab219;
+  --chart-status-serious: #ec835a;
+  --chart-status-critical: #d03b3b;
+
+  /* MTG mana-color identity — fixed W/U/B/R/G/C mapping, always
+     paired with the mana-symbol icon so identity never rests on
+     hue alone (colorblind-safe by construction). */
+  --chart-mana-w: #eda100;
+  --chart-mana-u: #2a78d6;
+  --chart-mana-b: #4a3aa7;
+  --chart-mana-r: #e34948;
+  --chart-mana-g: #008300;
+  --chart-mana-c: #898781;
+}
+
+html.dark {
+  --chart-surface: #1a1a19;
+  --chart-text-primary: #ffffff;
+  --chart-text-secondary: #c3c2b7;
+  --chart-text-muted: #898781;
+  --chart-grid: #2c2c2a;
+  --chart-axis: #383835;
+
+  --chart-series-1: #3987e5;
+  --chart-series-2: #199e70;
+  --chart-series-3: #c98500;
+  --chart-series-4: #008300;
+  --chart-series-5: #9085e9;
+  --chart-series-6: #e66767;
+  --chart-series-7: #d55181;
+  --chart-series-8: #d95926;
+
+  --chart-sequential-1: #184f95;
+  --chart-sequential-2: #2a78d6;
+  --chart-sequential-3: #6da7ec;
+  --chart-sequential-4: #b7d3f6;
+
+  --chart-status-good: #0ca30c;
+  --chart-status-warning: #fab219;
+  --chart-status-serious: #ec835a;
+  --chart-status-critical: #d03b3b;
+
+  /* --chart-mana-b uses #7c3aed here, not the light mode's #4a3aa7:
+     the palette's stock dark violet (#9085e9) sits at ΔE 2.5 from
+     dark blue under protanopia simulation (validate_palette.js),
+     well under the CVD floor since W/U/B/R/G are always adjacent in
+     Magic's canonical color-wheel order. #7c3aed clears ΔE 23.6. */
+  --chart-mana-w: #c98500;
+  --chart-mana-u: #3987e5;
+  --chart-mana-b: #7c3aed;
+  --chart-mana-r: #e66767;
+  --chart-mana-g: #008300;
+  --chart-mana-c: #898781;
+}

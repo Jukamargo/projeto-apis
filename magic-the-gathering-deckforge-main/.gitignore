@@ -1,0 +1,54 @@
+.DS_Store
+dist
+dist-ssr
+*.local
+.tool-versions
+.vscode
+*.Identifier
+
+# Dependencies
+node_modules/
+
+# Yarn 
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.yarn/install-state.gz
+
+# production
+/dist
+/dist-vite
+/dist-electron
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+/coverage
+
+# vite-plugin-pwa dev service worker output
+dev-dist/
+src/dev-dist/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Generated demo profile (scripts/seed-profile.mjs)
+seed-profile.json
+
+# Generated collection CSV (scripts/generate-collection-csv.mjs)
+collection-large.csv

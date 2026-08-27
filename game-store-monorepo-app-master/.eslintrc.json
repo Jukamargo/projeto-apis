@@ -1,0 +1,75 @@
+{
+  "root": true,
+  "ignorePatterns": ["**/*"],
+  "plugins": ["@nrwl/nx", "react-hooks", "prettier"],
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
+      "rules": {
+        "@nrwl/nx/enforce-module-boundaries": [
+          "error",
+          {
+            "enforceBuildableLibDependency": true,
+            "allow": [],
+            "depConstraints": [
+              {
+                "sourceTag": "scope:shared",
+                "onlyDependOnLibsWithTags": ["scope:shared"]
+              },
+              {
+                "sourceTag": "scope:graphql-client",
+                "onlyDependOnLibsWithTags": ["scope:shared"]
+              },
+              {
+                "sourceTag": "scope:backend-app",
+                "onlyDependOnLibsWithTags": ["scope:shared"]
+              },
+              {
+                "sourceTag": "scope:web-app",
+                "bannedExternalImports": ["*react-native*", "*rneui*", "*react-navigation*"],
+                "onlyDependOnLibsWithTags": ["scope:shared", "scope:graphql-client", "scope:ui-web"]
+              },
+              {
+                "sourceTag": "scope:next-web-app",
+                "bannedExternalImports": ["*react-native*", "*rneui*", "*react-navigation*"],
+                "onlyDependOnLibsWithTags": ["scope:shared", "scope:graphql-client", "scope:ui-web"]
+              },
+              {
+                "sourceTag": "scope:native-app",
+                "bannedExternalImports": ["react-icons", "react-router-dom", "react-spinners", "react-toastify"],
+                "onlyDependOnLibsWithTags": ["scope:shared", "scope:graphql-client", "scope:ui-native"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.ts", "*.tsx"],
+      "extends": ["plugin:@nrwl/nx/typescript", "prettier"],
+      "rules": {
+        "no-unused-vars": ["warn", { "vars": "all", "args": "none" }],
+        "max-len": ["warn", { "code": 200, "ignoreUrls": true }],
+        "prettier/prettier": [
+          "warn",
+          {
+            "endOfLine": "auto"
+          }
+        ],
+        "no-confusing-arrow": ["warn", { "allowParens": false }],
+        "no-mixed-operators": "warn",
+        "no-tabs": ["warn", { "allowIndentationTabs": true }],
+        "no-unexpected-multiline": "error",
+        "react/display-name": "off",
+        "react/prop-types": "off",
+        "react-hooks/rules-of-hooks": "error",
+        "react-hooks/exhaustive-deps": "warn"
+      }
+    },
+    {
+      "files": ["*.js", "*.jsx"],
+      "extends": ["plugin:@nrwl/nx/javascript"],
+      "rules": {}
+    }
+  ]
+}

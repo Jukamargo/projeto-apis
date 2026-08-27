@@ -1,0 +1,76 @@
+{
+  "title": "Gestionnaire de Combat",
+  "turn": {
+    "round": "Tour {{number}}",
+    "notStarted": "Pas de combat en cours",
+    "current": "Tour actuel",
+    "next": "Tour suivant",
+    "previous": "Tour précédent",
+    "previousShort": "Précédent",
+    "nextShort": "Suivant",
+    "addToFight": "Ajouter"
+  },
+  "combatant": {
+    "name": "Nom",
+    "initiative": "Initiative",
+    "hp": "PV",
+    "currentHp": "PV actuels",
+    "maxHp": "PV max",
+    "ac": "CA",
+    "active": "Actif",
+    "remove": "Retirer le combattant",
+    "noCombatants": "Aucun combattant pour le moment. Ajoutez-en pour commencer la bataille !",
+    "editInitiative": "Cliquer pour modifier l'initiative",
+    "details": {
+      "hitPoints": "Point de vie",
+      "initiative": "Initiative",
+      "armorClass": "Classe d'armure",
+      "notes": "Notes de bibliothèque",
+      "openInNewTab": "Ouvrir dans un nouvel onglet",
+      "combatNotes": "Notes de combat",
+      "combatNotesPlaceholder": "Ajoutez des notes pour ce combattant...",
+      "derivedStats": "Statistiques dérivées",
+      "proficiencyBonus": "Bonus de maîtrise",
+      "level": "Niveau {{level}}",
+      "spellSaveDC": "DD des sorts",
+      "spellAttackBonus": "Attaque de sort",
+      "passive": {
+        "perception": "Perception passive",
+        "insight": "Intuition passive",
+        "investigation": "Investigation passive"
+      }
+    }
+  },
+  "groups": {
+    "title": "Groupes en combat",
+    "removeAll": "Tout retirer",
+    "clearAll": "Tout effacer",
+    "count": "{{count}} combattant",
+    "count_plural": "{{count}} combattants"
+  },
+  "timer": {
+    "start": "Démarrer le minuteur",
+    "stop": "Arrêter le minuteur",
+    "reset": "Réinitialiser le minuteur",
+    "exitTitle": "Le minuteur est en cours",
+    "exitMessage": "Le minuteur de combat est toujours en cours. Êtes-vous sûr de vouloir quitter ?"
+  },
+  "focusMode": {
+    "title": "Mode Focus",
+    "enter": "Activer le mode Focus",
+    "exit": "Désactiver le mode Focus",
+    "keyHint": "(touche F)"
+  },
+  "hpBar": {
+    "placeholder": "±0",
+    "apply": "Appliquer le changement de PV",
+    "quick": "Rapide",
+    "damage": "Dégâts",
+    "heal": "Soins"
+  },
+  "deathSaves": {
+    "title": "Jets de mort",
+    "successes": "Réussites",
+    "failures": "Échecs"
+  }
+}

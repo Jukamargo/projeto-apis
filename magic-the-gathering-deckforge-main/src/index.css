@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@import "./style/variables.css";
+@import "./style/layout.css";
+@import "./style/buttons.css";
+@import "./style/forms.css";
+@import "./style/utilities.css";
+@import "./style/components.css";
+@import "./style/deck-stack-view.css";
+@import "./style/motion-effects.css";
+
+/* Dark mode via class strategy */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Base styles */
+@layer base {
+  code {
+    @apply mx-2 rounded bg-gray-200 px-1 py-0.5;
+  }
+
+  html.dark code {
+    @apply bg-gray-700;
+  }
+
+  .root {
+    @apply min-h-screen;
+  }
+
+  /* Crisper glyph edges for the premium type treatment */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html:not(.dark) body {
+    @apply bg-white text-gray-900;
+  }
+
+  html.dark body {
+    @apply bg-gray-900 text-white;
+  }
+
+  /* Theme transitions — scoped to containers, not every DOM node */
+  body,
+  .header-container,
+  .deck-preview-section,
+  .deck-list-section,
+  .modal-container,
+  .modal-overlay,
+  .panel-header,
+  .tab-button,
+  .tab-group,
+  .editing-banner,
+  .alert-banner,
+  .profile-menu-panel,
+  /* ── Global interactive cursor ── */
+  button,
+  [role="button"],
+  a,
+  select,
+  label[for],
+  summary,
+  [tabindex]:not([tabindex="-1"]),
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="file"] {
+    cursor: pointer;
+  }
+
+  /* Prevent cursor override on disabled elements */
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  /* ── Smooth focus rings for keyboard navigation ── */
+  /* Opaque blue-500: 3.68:1 on white / 4.85:1 on slate-900, both pass WCAG 2.2 SC 1.4.11 (3:1 min for UI/focus indicators). */
+  :focus-visible {
+    outline: 2px solid rgb(59 130 246);
+    outline-offset: 2px;
+    border-radius: 4px;
+    transition: outline-offset 150ms var(--ease-out);
+  }
+
+  /* ── Subtle active press feedback ── */
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):not(.modal-overlay):not(.no-active-scale):active {
+    transform: scale(0.96);
+    transition: transform 100ms var(--ease-out);
+  }
+
+  /* Exclude card image buttons from the above (they have their own 3D hover) */
+  .card-image-button:active {
+    transform: translateY(-4px) rotateX(2deg) rotateY(-2deg);
+  }
+
+  /* ── Text selection highlight ── */
+  ::selection {
+    background-color: rgb(59 130 246 / 0.3);
+    color: inherit;
+  }
+
+  /* ── Respect users who prefer reduced motion (accessibility) ── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Utility animations */
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease both;
+  }
+
+  .animate-dropdownEnter {
+    animation: dropdownEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-pop {
+    animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  .animate-toast-enter {
+    animation: toastEnter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+}
+
+/* ── Modal / drawer enter-exit transitions ──────────────────
+   Pairs with useDismissTransition/useMountTransition (src/hooks):
+   enter plays as a @keyframes animation on mount (no JS needed), but
+   exit is a plain `transition` toggled on via the *-closing class —
+   that's what lets the hooks delay the real unmount long enough for
+   it to actually finish instead of the element vanishing mid-animation.
+   150ms matches those hooks' default exit duration; keep in sync. */
+@layer utilities {
+  .animate-dialogEnter {
+    animation: dialogEnter 220ms var(--ease-out) both;
+  }
+
+  .animate-drawerEnter {
+    animation: drawerEnter 220ms var(--ease-out) both;
+  }
+
+  .motion-overlay-closing {
+    opacity: 0;
+    transition: opacity 150ms var(--ease-out);
+  }
+
+  .motion-dialog-closing {
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+
+  .motion-drawer-closing {
+    transform: translateX(100%);
+    transition: transform 150ms var(--ease-out);
+  }
+
+  /* Deck row leaving the list (useAnimatedList) — fades/settles in place
+     instead of vanishing outright; the row's own height still collapses
+     the list below it once React actually removes it after the delay. */
+  .motion-row-leaving {
+    opacity: 0;
+    transform: scale(0.98) translateX(-4px);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+    pointer-events: none;
+  }
+}
+
+/* Recharts renders tooltips inside the chart container with no z-index of
+   its own, so panels/buttons later in the DOM paint on top of them. Lift
+   every chart tooltip to the shared dropdown/tooltip layer. */
+.recharts-tooltip-wrapper {
+  z-index: var(--z-dropdown);
+}
+
+/* ──────────────────────────────────────────────────────── */
+/* Global Scrollbar Styling (Webkit / Chromium / Electron)  */
+/* ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(156, 163, 175, 0.5);
+  /* gray-400/50 */
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.8);
+  /* gray-500/80 */
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.6);
+  /* gray-600/60 */
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.9);
+  /* gray-500/90 */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dialogEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawerEnter {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastLeave {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Ripple effect for buttons */
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* NOT scoped under .ripple-container: useGlobalRipple spawns this span into
+   any .primary-button (which provides its own relative/overflow clip). If the
+   selector doesn't match, the span stays a static ~200px block that inflates
+   the button and never fires animationend, so it is never cleaned up. */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  animation: ripple-expand 0.6s ease-out forwards;
+}
+
+/* Drop zone glow pulse */
+@keyframes drop-zone-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(99, 102, 241, 0.15);
+  }
+}
+
+/* Floating particles */
+@keyframes float-particle {
+  0% {
+    transform: translateY(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+    transform: translateY(-10vh) translateX(5px) scale(1);
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-80vh) translateX(-10px) scale(0.3);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Combat Tracker",
+  "turn": {
+    "round": "Round {{number}}",
+    "notStarted": "No combat started",
+    "current": "Current Turn",
+    "next": "Next Turn",
+    "previous": "Previous Turn",
+    "previousShort": "Previous",
+    "nextShort": "Next",
+    "addToFight": "Add combatant"
+  },
+  "timer": {
+    "start": "Start timer",
+    "stop": "Stop timer",
+    "reset": "Reset timer",
+    "exitTitle": "Timer is running",
+    "exitMessage": "The combat timer is still running. Are you sure you want to leave?"
+  },
+  "combatant": {
+    "name": "Name",
+    "initiative": "Initiative",
+    "hp": "HP",
+    "currentHp": "Current HP",
+    "maxHp": "Max HP",
+    "ac": "AC",
+    "active": "Active",
+    "remove": "Remove combatant",
+    "noCombatants": "No combatants yet. Add some to start the battle!",
+    "editInitiative": "Click to edit initiative",
+    "details": {
+      "hitPoints": "Hit points",
+      "initiative": "Initiative",
+      "armorClass": "Armor class",
+      "notes": "Library notes",
+      "openInNewTab": "Open in new tab",
+      "combatNotes": "Combat notes",
+      "combatNotesPlaceholder": "Add notes for this combatant...",
+      "derivedStats": "Derived Stats",
+      "proficiencyBonus": "Proficiency Bonus",
+      "level": "Level {{level}}",
+      "spellSaveDC": "Spell Save DC",
+      "spellAttackBonus": "Spell Attack",
+      "passive": {
+        "perception": "Passive Perception",
+        "insight": "Passive Insight",
+        "investigation": "Passive Investigation"
+      }
+    }
+  },
+  "groups": {
+    "title": "Fighting groups",
+    "removeAll": "Remove All",
+    "clearAll": "Clear All",
+    "count": "{{count}} combatant",
+    "count_plural": "{{count}} combatants"
+  },
+  "focusMode": {
+    "title": "Focus Mode",
+    "enter": "Enter Focus Mode",
+    "exit": "Exit Focus Mode",
+    "keyHint": "(F key)"
+  },
+  "hpBar": {
+    "placeholder": "±0",
+    "apply": "Apply HP change",
+    "quick": "Quick",
+    "damage": "Damage",
+    "heal": "Heal"
+  },
+  "deathSaves": {
+    "title": "Death Saves",
+    "successes": "Successes",
+    "failures": "Failures"
+  }
+}

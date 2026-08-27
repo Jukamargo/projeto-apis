@@ -1,0 +1,248 @@
+{
+  "combatant": {
+    "title": "Combatant",
+    "name": "Name",
+    "groupNamePlaceholder": "Type to search monsters...",
+    "currentHp": "Current HP",
+    "currentHpPlaceholder": "Current HP",
+    "maxHp": "Max HP (optional)",
+    "maxHpPlaceholder": "Max HP",
+    "ac": "AC",
+    "acPlaceholder": "AC",
+    "initBonus": "Init bonus (optional)",
+    "initBonusPlaceholder": "Init bonus",
+    "imageUrl": "Image URL (optional)",
+    "imageUrlPlaceholder": "https://example.com/character.jpg",
+    "externalResourceUrl": "External resource url (optional)",
+    "externalResourceUrlPlacehoder": "https://mydndfavoritewebsite.co",
+    "initiative": "Initiative Groups",
+    "initiativeHint": "→ {{count}} combatant{{range}}",
+    "initiativeHint_plural": "→ {{count}} combatants{{range}}",
+    "initiativeGroup": "Initiative",
+    "initiativeGroupPlaceholder": "Init",
+    "count": "Count",
+    "countLabel": "Count:",
+    "groupNumber": "#{{number}}",
+    "rollD20": "Roll d20",
+    "removeInitGroup": "Remove initiative group",
+    "atLeastOneGroup": "At least one group required",
+    "colorPicker": "Color",
+    "stagedFrom": "Staged from",
+    "addToFight": "Add to fight",
+    "addAnother": "Add an other",
+    "actions": {
+      "fight": "Add to fight",
+      "park": "Submit",
+      "savePlayer": "Save",
+      "addToLibrary": "Save in library",
+      "addInitGroup": "Add init group",
+      "library": "Open the library",
+      "libraryWithTemplate": "Open in the library"
+    },
+    "modalTitle": {
+      "player": "Create a player",
+      "player-edit": "Edit a player",
+      "group": "Create a group",
+      "group-edit": "Edit a group",
+      "fight": "Add a combatant",
+      "fight-edit": "Edit a combatant"
+    },
+    "searchMonster": "Search API for this creature",
+    "enterNameToSearch": "Enter a name to search",
+    "searchResults": "{{count}} result found",
+    "searchResults_plural": "{{count}} results found",
+    "noResults": "No monsters found for \"{{query}}\""
+  },
+  "players": {
+    "title": "Players",
+    "empty": "Add players to this combat via the library",
+    "editTooltip": "Load into form",
+    "fightTooltip": "Add to combat",
+    "deleteTooltip": "Delete player",
+    "edit": "Edit",
+    "fight": "Fight",
+    "delete": "Delete",
+    "groups": "{{count}} groups, {{total}} total",
+    "singleGroup": "{{count}} combatant",
+    "singleGroup_plural": "{{count}} combatants",
+    "addNew": "Add a player"
+  },
+  "parkedGroups": {
+    "title": "Combatant Pool",
+    "empty": "Add combatants to the pool to use them later in this combat",
+    "edit": "Edit",
+    "fight": "Fight",
+    "remove": "Remove"
+  },
+  "combat": {
+    "name": "Name",
+    "namePlaceholder": "Encounter name",
+    "description": "Description",
+    "descriptionPlaceholder": "Short description",
+    "newName": "Name",
+    "newNamePlaceholder": "Goblin Ambush",
+    "newDescription": "Description",
+    "newDescriptionPlaceholder": "Short note",
+    "noCombats": "No combats yet.",
+    "noCombatsHint": "Create your first combat encounter above!"
+  },
+  "library": {
+    "title": "Library",
+    "filter": {
+      "all": "All",
+      "monsters": "Monsters",
+      "players": "Players",
+      "blocks": "Blocks"
+    },
+    "emptyListTitle": "No monsters in your library yet.",
+    "emptyListMessage": "Save monsters from the combat form to build your collection!",
+    "emptyListTitlePlayers": "No players in your library yet.",
+    "emptyListMessagePlayers": "Create players to reuse them across combats!",
+    "emptyListTitleBlocks": "No blocks yet.",
+    "emptyListMessageBlocks": "Create your first building block.",
+    "emptyListTitleAll": "Your library is empty.",
+    "emptyListMessageAll": "Save monsters or create players to build your collection!",
+    "new": "New monster",
+    "newHint": "Add a monster",
+    "newPlayer": "New Player",
+    "newPlayerHint": "Add a player",
+    "newBlock": "New Block",
+    "newBlockHint": "Create a new building block",
+    "addAll": "Add all",
+    "addAllHint": "Add all players to current combat",
+    "autoAddHeader": "Auto-add",
+    "noSearchResultsTitle": "No results for \"{{query}}\"",
+    "noSearchResultsMessage": "Try a different search term.",
+    "searchPlaceholder": "Search...",
+    "sort": {
+      "name": "Name",
+      "hp": "HP",
+      "ac": "AC",
+      "createdAt": "Date added",
+      "asc": "Sort ascending",
+      "desc": "Sort descending"
+    },
+    "edit": {
+      "title": {
+        "create": "Create New Monster",
+        "edit": "Edit Monster: {{name}}",
+        "createPlayer": "Create New Player",
+        "editPlayer": "Edit Player: {{name}}"
+      },
+      "sections": {
+        "abilityScores": "Ability Scores",
+        "proficiencySpellcasting": "Proficiency & Spellcasting",
+        "skillProficiencies": "Skill Proficiencies"
+      },
+      "fields": {
+        "name": "Name *",
+        "imageUrl": "Image URL",
+        "externalResourceUrl": "External resource url (optional)",
+        "hp": "Hit Points (HP)",
+        "ac": "Armor Class (AC)",
+        "str": "Strength (STR)",
+        "dex": "Dexterity (DEX)",
+        "con": "Constitution (CON)",
+        "int": "Intelligence (INT)",
+        "wis": "Wisdom (WIS)",
+        "cha": "Charisma (CHA)",
+        "level": "Level (optional)",
+        "proficiencyBonus": "Proficiency Bonus",
+        "spellcastingAbility": "Spellcasting Ability (optional)",
+        "skill": "Skill",
+        "proficient": "Proficient",
+        "expertise": "Expertise"
+      },
+      "skills": {
+        "perception": "Perception",
+        "insight": "Insight",
+        "investigation": "Investigation"
+      },
+      "spellcastingOptions": {
+        "none": "None",
+        "int": "Intelligence",
+        "wis": "Wisdom",
+        "cha": "Charisma"
+      },
+      "placeholders": {
+        "name": "Type to search monsters...",
+        "namePlayer": "Player name...",
+        "imageUrl": "https://example.com/image.png",
+        "externalResourceUrl": "https://mydndfavoritewebsite.co"
+      },
+      "validation": {
+        "nameRequired": "Monster name is required",
+        "nameRequiredPlayer": "Player name is required"
+      },
+      "openInNewTab": "Open in new tab"
+    },
+    "listItem": {
+      "stats": {
+        "hp": "HP",
+        "ac": "AC"
+      },
+      "actions": {
+        "load": "Load to form",
+        "edit": "Edit monster",
+        "delete": "Delete monster",
+        "editPlayer": "Edit player",
+        "deletePlayer": "Delete player",
+        "addPlayerToFight": "Add to combat",
+        "autoAddToCombat": "Auto-add to new combats"
+      },
+      "abilities": {
+        "str": "STR",
+        "dex": "DEX",
+        "con": "CON",
+        "int": "INT",
+        "wis": "WIS",
+        "cha": "CHA"
+      }
+    },
+    "notes": {
+      "label": "Notes",
+      "write": "Write",
+      "preview": "Preview",
+      "placeholder": "Add notes... (Markdown supported)",
+      "emptyPreview": "Nothing to preview. Switch to Write mode to add notes.",
+      "tagsLabel": "Tags",
+      "tagMenu": "Insert D&D tag",
+      "tags": {
+        "hit": "Attack",
+        "dmg": "Damage",
+        "save": "Save",
+        "heal": "Healing",
+        "ac": "AC",
+        "cond": "Condition",
+        "range": "Range",
+        "speed": "Speed",
+        "resist": "Resistance",
+        "spell": "Spell",
+        "recharge": "Recharge",
+        "legendary": "Legendary",
+        "vuln": "Vulnerability"
+      },
+      "help": {
+        "title": "Markdown syntax help",
+        "header": "Markdown Syntax",
+        "heading1": "Large heading",
+        "heading2": "Medium heading",
+        "bold": "Bold text",
+        "italic": "Italic text",
+        "strikethrough": "Crossed out",
+        "bulletList": "Bullet list",
+        "numberedList": "Numbered list",
+        "hyperlink": "Hyperlink",
+        "inlineCode": "Inline code",
+        "blockquote": "Blockquote",
+        "horizontalLine": "Horizontal line",
+        "dndNotations": "D&D Notations",
+        "diceNotation": "Dice notation (green)",
+        "hitNotation": "Attack modifier (red)",
+        "tip": "💡 Tip: Use blank lines to separate paragraphs"
+      },
+      "format": "Format",
+      "formatHint": "Format text and add tags"
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "combatant": {
+    "title": "Combattant",
+    "name": "Nom",
+    "groupNamePlaceholder": "Tapez pour rechercher des monstres...",
+    "currentHp": "PV actuels",
+    "currentHpPlaceholder": "PV actuels",
+    "maxHp": "PV max (optionnel)",
+    "maxHpPlaceholder": "PV max",
+    "ac": "CA",
+    "acPlaceholder": "CA",
+    "initBonus": "Bonus d'init (optionnel)",
+    "initBonusPlaceholder": "Bonus d'init",
+    "imageUrl": "URL d'image (optionnel)",
+    "imageUrlPlaceholder": "https://exemple.com/personnage.jpg",
+    "externalResourceUrl": "URL de resource externe (optionnel)",
+    "externalResourceUrlPlacehoder": "https://monsitedndfavoris.co",
+    "initiative": "Groupes d'initiative",
+    "initiativeHint": "→ {{count}} combattant{{range}}",
+    "initiativeHint_plural": "→ {{count}} combattants{{range}}",
+    "initiativeGroup": "Initiative",
+    "initiativeGroupPlaceholder": "Init",
+    "count": "Nombre",
+    "countLabel": "Nombre :",
+    "groupNumber": "#{{number}}",
+    "rollD20": "Lancer le d20",
+    "removeInitGroup": "Retirer le groupe d'initiative",
+    "atLeastOneGroup": "Au moins un groupe requis",
+    "colorPicker": "Couleur",
+    "stagedFrom": "Chargé depuis",
+    "addToFight": "Ajouter au combat",
+    "addAnother": "En ajouter un autre",
+    "actions": {
+      "fight": "Ajouter au Combat",
+      "park": "Soumettre",
+      "savePlayer": "Sauvegarder",
+      "addToLibrary": "Sauvegarder dans la bibliothèque",
+      "addInitGroup": "Ajouter un groupe d'init",
+      "library": "Ouvrir la bibliothèque",
+      "libraryWithTemplate": "Ouvrir dans la bibliothèque"
+    },
+    "modalTitle": {
+      "player": "Créer un joueur",
+      "player-edit": "Editer un joueur",
+      "group": "Créer un groupe",
+      "group-edit": "Editer un groupe",
+      "fight": "Ajouter au combat",
+      "fight-edit": "Editer un combatant"
+    },
+    "searchMonster": "Rechercher cette créature dans l'API",
+    "enterNameToSearch": "Entrer un nom pour rechercher",
+    "searchResults": "{{count}} résultat trouvé",
+    "searchResults_plural": "{{count}} résultats trouvés",
+    "noResults": "Aucun monstre trouvé pour \"{{query}}\""
+  },
+  "players": {
+    "title": "Joueurs",
+    "empty": "Ajoutez des joueurs à ce combat depuis la bibliothèque",
+    "editTooltip": "Charger dans le formulaire",
+    "edit": "Modifier",
+    "fightTooltip": "Ajouter au combat",
+    "fight": "Combat",
+    "delete": "Supprimer",
+    "deleteTooltip": "Supprimer le joueur",
+    "groups": "{{count}} groupes, {{total}} au total",
+    "singleGroup": "{{count}} combattant",
+    "singleGroup_plural": "{{count}} combattants",
+    "addNew": "Ajouter un joueur"
+  },
+  "parkedGroups": {
+    "title": "Groupe de combattants",
+    "empty": "Ajoutez des combattants au groupe pour les utiliser plus tard dans ce combat",
+    "edit": "Modifier",
+    "fight": "Combat",
+    "remove": "Retirer",
+    "addNew": "Ajouter un groupe"
+  },
+  "combat": {
+    "name": "Nom",
+    "namePlaceholder": "Nom de la rencontre",
+    "description": "Description",
+    "descriptionPlaceholder": "Courte description",
+    "newName": "Nom",
+    "newNamePlaceholder": "Embuscade de gobelins",
+    "newDescription": "Description",
+    "newDescriptionPlaceholder": "Note courte",
+    "noCombats": "Aucun combat pour le moment.",
+    "noCombatsHint": "Créez votre première rencontre de combat ci-dessus !"
+  },
+  "library": {
+    "title": "Bibliothèque",
+    "filter": {
+      "all": "Tous",
+      "monsters": "Monstres",
+      "players": "Joueurs",
+      "blocks": "Blocs"
+    },
+    "emptyListTitle": "Aucun monstre dans votre bibliothèque pour le moment.",
+    "emptyListMessage": "Sauvegardez des monstres depuis le formulaire de combat pour créer votre collection !",
+    "emptyListTitlePlayers": "Aucun joueur dans votre bibliothèque pour le moment.",
+    "emptyListMessagePlayers": "Créez des joueurs pour les réutiliser dans plusieurs combats !",
+    "emptyListTitleBlocks": "Aucun bloc pour le moment.",
+    "emptyListMessageBlocks": "Créez votre premier bloc de construction.",
+    "emptyListTitleAll": "Votre bibliothèque est vide.",
+    "emptyListMessageAll": "Sauvegardez des monstres ou créez des joueurs pour construire votre collection !",
+    "new": "Nouveau monstre",
+    "newHint": "Ajouter un monstre",
+    "newPlayer": "Nouveau joueur",
+    "newPlayerHint": "Ajouter un joueur",
+    "newBlock": "Nouveau bloc",
+    "newBlockHint": "Créer un nouveau bloc de construction",
+    "addAll": "Tout ajouter",
+    "addAllHint": "Ajouter tous les joueurs au combat actuel",
+    "autoAddHeader": "Ajout auto",
+    "noSearchResultsTitle": "Aucun résultat pour \"{{query}}\"",
+    "noSearchResultsMessage": "Essayez un autre terme de recherche.",
+    "searchPlaceholder": "Rechercher...",
+    "sort": {
+      "name": "Nom",
+      "hp": "PV",
+      "ac": "CA",
+      "createdAt": "Date d'ajout",
+      "asc": "Tri croissant",
+      "desc": "Tri décroissant"
+    },
+    "edit": {
+      "title": {
+        "create": "Créer un nouveau monstre",
+        "edit": "Modifier le monstre : {{name}}",
+        "createPlayer": "Créer un nouveau joueur",
+        "editPlayer": "Modifier le joueur : {{name}}"
+      },
+      "sections": {
+        "abilityScores": "Caractéristiques",
+        "proficiencySpellcasting": "Maîtrise & Sorts",
+        "skillProficiencies": "Compétences maîtrisées"
+      },
+      "fields": {
+        "name": "Nom *",
+        "imageUrl": "URL de l'image",
+        "externalResourceUrl": "URL de resource externe (optionnel)",
+        "hp": "Points de vie (PV)",
+        "ac": "Classe d'armure (CA)",
+        "str": "Force (FOR)",
+        "dex": "Dextérité (DEX)",
+        "con": "Constitution (CON)",
+        "int": "Intelligence (INT)",
+        "wis": "Sagesse (SAG)",
+        "cha": "Charisme (CHA)",
+        "level": "Niveau (optionnel)",
+        "proficiencyBonus": "Bonus de maîtrise",
+        "spellcastingAbility": "Caractéristique de sort (optionnel)",
+        "skill": "Compétence",
+        "proficient": "Maîtrisé",
+        "expertise": "Expertise"
+      },
+      "skills": {
+        "perception": "Perception",
+        "insight": "Intuition",
+        "investigation": "Investigation"
+      },
+      "spellcastingOptions": {
+        "none": "Aucune",
+        "int": "Intelligence",
+        "wis": "Sagesse",
+        "cha": "Charisme"
+      },
+      "placeholders": {
+        "name": "Tapez pour rechercher des monstres...",
+        "namePlayer": "Nom du joueur...",
+        "imageUrl": "https://exemple.com/image.png",
+        "externalResourceUrl": "https://monsitedndfavoris.co"
+      },
+      "validation": {
+        "nameRequired": "Le nom du monstre est obligatoire",
+        "nameRequiredPlayer": "Le nom du joueur est obligatoire"
+      },
+      "openInNewTab": "Ouvrir dans un nouvel onglet"
+    },
+    "listItem": {
+      "stats": {
+        "hp": "PV",
+        "ac": "CA"
+      },
+      "actions": {
+        "load": "Charger dans le formulaire",
+        "edit": "Modifier le monstre",
+        "delete": "Supprimer le monstre",
+        "editPlayer": "Modifier le joueur",
+        "deletePlayer": "Supprimer le joueur",
+        "addPlayerToFight": "Ajouter au combat",
+        "autoAddToCombat": "Ajouter automatiquement aux nouveaux combats"
+      },
+      "abilities": {
+        "str": "FOR",
+        "dex": "DEX",
+        "con": "CON",
+        "int": "INT",
+        "wis": "SAG",
+        "cha": "CHA"
+      }
+    },
+    "notes": {
+      "label": "Notes",
+      "write": "Écrire",
+      "preview": "Aperçu",
+      "placeholder": "Ajouter des notes... (Markdown supporté)",
+      "emptyPreview": "Rien à prévisualiser. Passez en mode Écrire pour ajouter des notes.",
+      "tagsLabel": "Balises",
+      "tagMenu": "Insérer une balise D&D",
+      "tags": {
+        "hit": "Attaque",
+        "dmg": "Dégâts",
+        "save": "JdS",
+        "heal": "Soins",
+        "ac": "CA",
+        "cond": "Condition",
+        "range": "Portée",
+        "speed": "Vitesse",
+        "resist": "Résistance",
+        "spell": "Sort",
+        "recharge": "Recharge",
+        "legendary": "Légendaire",
+        "vuln": "Vulnérabilité"
+      },
+      "help": {
+        "title": "Aide sur la syntaxe Markdown",
+        "header": "Syntaxe Markdown",
+        "heading1": "Grand titre",
+        "heading2": "Titre moyen",
+        "bold": "Texte en gras",
+        "italic": "Texte en italique",
+        "strikethrough": "Texte barré",
+        "bulletList": "Liste à puces",
+        "numberedList": "Liste numérotée",
+        "hyperlink": "Lien hypertexte",
+        "inlineCode": "Code en ligne",
+        "blockquote": "Citation",
+        "horizontalLine": "Ligne horizontale",
+        "dndNotations": "Notations D&D",
+        "diceNotation": "Notation de dés (vert)",
+        "hitNotation": "Modificateur d'attaque (rouge)",
+        "tip": "💡 Astuce : Utilisez des lignes vides pour séparer les paragraphes"
+      },
+      "format": "Formater",
+      "formatHint": "Formater le texte et ajouter des balises"
+    }
+  }
+}

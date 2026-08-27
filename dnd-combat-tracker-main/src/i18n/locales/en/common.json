@@ -1,0 +1,184 @@
+{
+  "appName": "D&D Combat Tracker",
+  "actions": {
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "add": "Add",
+    "remove": "Remove",
+    "open": "Open",
+    "create": "Create",
+    "search": "Search",
+    "apply": "Apply",
+    "close": "Close",
+    "hide": "Hide",
+    "backToHome": "Back"
+  },
+  "navigation": {
+    "combatList": "Combat List",
+    "newCombat": "New Combat"
+  },
+  "loading": "Loading…",
+  "landing": {
+    "combatTitle": "Combat Tracker",
+    "combatDescription": "Track initiative, HP, conditions, and death saves for your encounters. Manage monster and player templates in your library.",
+    "combatButton": "Open Combats",
+    "campaignTitle": "Campaign Manager",
+    "campaignDescription": "Organise your world into building blocks — environments, rooms, NPCs, and encounters. Structure your entire campaign.",
+    "campaignButton": "Open Campaigns",
+    "continueTitle": "Continue your adventures",
+    "mapTitle": "Map Viewer",
+    "mapDescription": "Display a tactical battle map with fog of war. Move the party token to reveal areas. Open a player view in a second tab to sync in real time.",
+    "mapButton": "Open Map Viewer"
+  },
+  "noData": "No data available",
+  "error": "An error occurred",
+  "theme": {
+    "switchTo": {
+      "dark": "Switch to Moon",
+      "light": "Switch to Sun",
+      "forest": "Switch to Forest"
+    }
+  },
+  "confirmation": {
+    "title": "Confirm Action",
+    "removeCombatant": {
+      "title": "Remove Combatant",
+      "message": "Are you sure you want to remove {{name}} from combat?"
+    },
+    "removeGroup": {
+      "title": "Remove Group",
+      "message": "Are you sure you want to remove the combatant {{name}}?",
+      "message_other": "Are you sure you want to remove all {{count}} combatants from the {{name}} group?"
+    },
+    "clearAllGroups": {
+      "title": "Clear All Combatants",
+      "message": "Are you sure you want to remove all combatants from the fight? This action cannot be undone."
+    },
+    "removeParkedGroup": {
+      "title": "Remove from Combatant Pool",
+      "message": "Are you sure you want to remove {{name}} from the combatant pool?"
+    },
+    "removePlayer": {
+      "title": "Remove from Combat",
+      "message": "Remove {{name}} from the current combat?"
+    },
+    "deleteCombat": {
+      "title": "Delete Combat",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone."
+    },
+    "deleteFromLibrary": {
+      "title": "Delete Monster",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone."
+    },
+    "cannotDeleteFromLibrary": {
+      "title": "Cannot Delete Monster",
+      "message": "\"{{name}}\" cannot be deleted because it is currently used in one or more combats. Remove it from all combats first."
+    },
+    "deletePlayerFromLibrary": {
+      "title": "Delete Player",
+      "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone."
+    },
+    "cannotDeletePlayerFromLibrary": {
+      "title": "Cannot Delete Player",
+      "message": "\"{{name}}\" cannot be deleted because it is currently used in one or more combats. Remove it from all combats first."
+    },
+    "deleteBlockFromLibrary": {
+      "title": "Delete Block",
+      "message": "Are you sure you want to permanently delete \"{{name}}\"? This action cannot be undone."
+    },
+    "addToLibrary": {
+      "success": "Added to the library"
+    },
+    "saveCombat": {
+      "success": "Combat saved"
+    },
+    "addedToCombat": {
+      "success": "Added to combat"
+    },
+    "addedPlayer": {
+      "success": "Player saved"
+    },
+    "addedToParkedGroup": {
+      "success": "Added to combatant pool"
+    },
+    "syncWithUnsavedChanges": {
+      "title": "Unsaved Changes",
+      "message": "You have unsaved changes. Please save your combat before syncing to avoid losing local changes.",
+      "confirm": "Save and Sync",
+      "cancel": "Cancel"
+    },
+    "syncStateMismatch": {
+      "title": "Sync State Changed",
+      "downloadNeeded": "The sync state has changed since your last check. Your Google Drive now has newer data that should be downloaded. Proceeding will download and overwrite your local data.",
+      "confirm": "Continue Sync",
+      "cancel": "Cancel"
+    },
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": {
+      "title": "Language"
+    },
+    "theme": {
+      "title": "Theme",
+      "description": "Choose your preferred color theme",
+      "dark": "Moon",
+      "light": "Sun",
+      "forest": "Forest"
+    },
+    "combatantIdentifier": {
+      "title": "Combatant Identifier",
+      "description": "Choose how combatants are identified when multiple creatures of the same type are added (e.g., Orc A, Orc B or Orc 1, Orc 2)",
+      "letters": "Letters (A, B, C...)",
+      "numbers": "Numbers (1, 2, 3...)"
+    },
+    "storage": {
+      "title": "Local Storage",
+      "used": "Data stored locally: {{size}}"
+    },
+    "googleDrive": {
+      "title": "Sync Your Combats Across All Your Devices",
+      "connect": "Sign in with Google",
+      "logout": "Sign out",
+      "connected": "Last sync : {{lastSync}}",
+      "syncExlpaination": "Connect your Google Drive account to backup and sync your combat encounters, saved players, and monster library across all your devices. Never lose your data again!",
+      "syncing": "Synchronizing...",
+      "uploadData": "Sync",
+      "downloadData": "Merge & sync",
+      "backup": {
+        "title": "Backup",
+        "lastBackup": "Last backup: {{date}}",
+        "neverBacked": "No backup yet",
+        "restoreBackup": "Restore from backup",
+        "confirmRestore": "Confirm restore?",
+        "cancelRestore": "Cancel",
+        "restoreWarning": "This will replace your local data with the backup."
+      }
+    },
+    "sync": {
+      "notConnected": "Connect to Google Drive",
+      "uploadData": "Sync to Google Drive",
+      "downloadAvailable": "Remote changes available — will merge & sync",
+      "syncing": "Synchronizing...",
+      "checkingRemote": "Checking remote..."
+    }
+  },
+  "toast": {
+    "sync": {
+      "connectSuccess": "Connected to Google Drive",
+      "connectError": "Error connecting to Google Drive: {{error}}",
+      "syncSuccess": "Sync successful",
+      "syncError": "Error syncing data: {{error}}",
+      "logoutSuccess": "Logged out successfully",
+      "logoutError": "Error logging out: {{error}}",
+      "restoreSuccess": "Restored from backup",
+      "restoreError": "Restore failed: {{error}}"
+    }
+  }
+}

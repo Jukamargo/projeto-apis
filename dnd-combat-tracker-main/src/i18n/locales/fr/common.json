@@ -1,0 +1,184 @@
+{
+  "appName": "Gestionnaire de Combat D&D",
+  "actions": {
+    "save": "Sauvegarder",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "back": "Retour",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "open": "Ouvrir",
+    "create": "Créer",
+    "search": "Rechercher",
+    "apply": "Appliquer",
+    "close": "Fermer",
+    "hide": "Masquer",
+    "backToHome": "Retour"
+  },
+  "navigation": {
+    "combatList": "Liste des combats",
+    "newCombat": "Nouveau combat"
+  },
+  "loading": "Chargement…",
+  "landing": {
+    "combatTitle": "Suivi de combat",
+    "combatDescription": "Suivez l'initiative, les PV, les conditions et les jets de mort pour vos rencontres. Gérez vos templates de monstres et de joueurs.",
+    "combatButton": "Ouvrir les combats",
+    "campaignTitle": "Gestionnaire de campagne",
+    "campaignDescription": "Organisez votre monde en blocs de construction — environnements, salles, PNJ et rencontres. Structurez toute votre campagne.",
+    "campaignButton": "Ouvrir les campagnes",
+    "continueTitle": "Continuez vos aventures",
+    "mapTitle": "Visualiseur de carte",
+    "mapDescription": "Affichez une carte de combat tactique avec brouillard de guerre. Déplacez le jeton du groupe pour révéler les zones. Ouvrez une vue joueur dans un second onglet pour synchroniser en temps réel.",
+    "mapButton": "Ouvrir le visualiseur"
+  },
+  "noData": "Aucune donnée disponible",
+  "error": "Une erreur s'est produite",
+  "theme": {
+    "switchTo": {
+      "dark": "Passer à Lune",
+      "light": "Passer à Soleil",
+      "forest": "Passer à Forêt"
+    }
+  },
+  "confirmation": {
+    "title": "Confirmer l’action",
+    "removeCombatant": {
+      "title": "Retirer le combattant",
+      "message": "Êtes-vous sûr de vouloir retirer {{name}} du combat ?"
+    },
+    "removeGroup": {
+      "title": "Retirer le groupe",
+      "message": "Êtes-vous sûr de vouloir retirer le combattant {{name}}?",
+      "message_other": "Êtes-vous sûr de vouloir retirer les {{count}} combattants du groupe {{name}} ?"
+    },
+    "clearAllGroups": {
+      "title": "Effacer tous les combattants",
+      "message": "Êtes-vous sûr de vouloir retirer tous les combattants du combat ? Cette action est irréversible."
+    },
+    "removeParkedGroup": {
+      "title": "Retirer du groupe de combattants",
+      "message": "Êtes-vous sûr de vouloir retirer {{name}} du groupe de combattants ?"
+    },
+    "removePlayer": {
+      "title": "Retirer du combat",
+      "message": "Retirer {{name}} du combat actuel ?"
+    },
+    "deleteCombat": {
+      "title": "Supprimer le combat",
+      "message": "Êtes-vous sûr de vouloir supprimer « {{name}} » ? Cette action est irréversible."
+    },
+    "deleteFromLibrary": {
+      "title": "Supprimer le monstre",
+      "message": "Êtes-vous sûr de vouloir supprimer « {{name}} » ? Cette action est irréversible."
+    },
+    "cannotDeleteFromLibrary": {
+      "title": "Impossible de supprimer le monstre",
+      "message": "« {{name}} » ne peut pas être supprimé car il est actuellement utilisé dans un ou plusieurs combats. Retirez-le d'abord de tous les combats."
+    },
+    "deletePlayerFromLibrary": {
+      "title": "Supprimer le joueur",
+      "message": "Êtes-vous sûr de vouloir supprimer « {{name}} » ? Cette action est irréversible."
+    },
+    "cannotDeletePlayerFromLibrary": {
+      "title": "Impossible de supprimer le joueur",
+      "message": "« {{name}} » ne peut pas être supprimé car il est actuellement utilisé dans un ou plusieurs combats. Retirez-le d'abord de tous les combats."
+    },
+    "deleteBlockFromLibrary": {
+      "title": "Supprimer le bloc ?",
+      "message": "Voulez-vous vraiment supprimer définitivement « {{name}} » ? Cette action est irréversible."
+    },
+    "addToLibrary": {
+      "success": "Ajouté a la bibliothèque"
+    },
+    "saveCombat": {
+      "success": "Combat sauvegardé"
+    },
+    "addedToCombat": {
+      "success": "Ajouté au combat"
+    },
+    "addedPlayer": {
+      "success": "Joueur sauvegardé"
+    },
+    "addedToParkedGroup": {
+      "success": "Ajouté au groupe de combattants"
+    },
+    "syncWithUnsavedChanges": {
+      "title": "Modifications non sauvegardées",
+      "message": "Vous avez des modifications non sauvegardées. Veuillez sauvegarder votre combat avant la synchronisation pour éviter de perdre les modifications locales.",
+      "confirm": "Sauvegarder et synchroniser",
+      "cancel": "Annuler"
+    },
+    "syncStateMismatch": {
+      "title": "État de synchronisation modifié",
+      "downloadNeeded": "L'état de synchronisation a changé depuis votre dernière vérification. Votre Google Drive contient maintenant des données plus récentes qui devraient être téléchargées. Continuer écrasera vos données locales.",
+      "confirm": "Continuer la synchronisation",
+      "cancel": "Annuler"
+    },
+    "confirm": "Confirmer",
+    "cancel": "Annuler"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": {
+      "title": "Langue"
+    },
+    "theme": {
+      "title": "Thème",
+      "description": "Choisissez votre thème de couleur préféré",
+      "dark": "Lune",
+      "light": "Soleil",
+      "forest": "Forêt"
+    },
+    "combatantIdentifier": {
+      "title": "Identifiant des combattants",
+      "description": "Choisissez comment les combattants sont identifiés lorsque plusieurs créatures du même type sont ajoutées (ex: Orc A, Orc B ou Orc 1, Orc 2)",
+      "letters": "Lettres (A, B, C...)",
+      "numbers": "Nombres (1, 2, 3...)"
+    },
+    "storage": {
+      "title": "Stockage local",
+      "used": "Données stockées localement : {{size}}"
+    },
+    "googleDrive": {
+      "title": "Synchronisez vos combats sur tous vos appareils",
+      "connect": "Connectez-vous avec Google",
+      "logout": "Se déconnecter",
+      "connected": "Dernière synchronisation : {{lastSync}}",
+      "syncExlpaination": "Connectez votre compte Google Drive pour sauvegarder et synchroniser vos combats, vos personnages et votre bibliothèque de monstres sur tous vos appareils. Ne perdez plus jamais vos données !",
+      "syncing": "Synchronisation...",
+      "uploadData": "Synchroniser",
+      "downloadData": "Fusionner & synchroniser",
+      "backup": {
+        "title": "Sauvegarde",
+        "lastBackup": "Dernière sauvegarde : {{date}}",
+        "neverBacked": "Aucune sauvegarde",
+        "restoreBackup": "Restaurer depuis la sauvegarde",
+        "confirmRestore": "Confirmer la restauration ?",
+        "cancelRestore": "Annuler",
+        "restoreWarning": "Vos données locales seront remplacées par la sauvegarde."
+      }
+    },
+    "sync": {
+      "notConnected": "Se connecter à Google Drive",
+      "uploadData": "Synchroniser avec Google Drive",
+      "downloadAvailable": "Modifications distantes disponibles — fusion & sync",
+      "syncing": "Synchronisation...",
+      "checkingRemote": "Vérification du serveur..."
+    }
+  },
+  "toast": {
+    "sync": {
+      "connectSuccess": "Connecté à Google Drive",
+      "connectError": "Erreur lors de la connexion à Google Drive : {{error}}",
+      "syncSuccess": "Synchronisation réussie",
+      "syncError": "Erreur lors de la synchronisation : {{error}}",
+      "logoutSuccess": "Déconnexion réussie",
+      "logoutError": "Erreur lors de la déconnexion : {{error}}",
+      "restoreSuccess": "Restauration depuis la sauvegarde réussie",
+      "restoreError": "Échec de la restauration : {{error}}"
+    }
+  }
+}
