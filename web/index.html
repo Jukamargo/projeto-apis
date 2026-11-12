@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dez projetos para explorar APIs na prática: jogos, Pokémon, RPG e anime. Referências de código para estudar desenvolvimento front-end.">
+  <meta name="theme-color" content="#13101c">
+  <title>Projeto APIs | Explore, conecte, crie.</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Pular para os projetos</a>
+  <div class="shell">
+    <header><a class="brand" href="/">{<span>api</span>}<small>PROJETOS & DESCOBERTAS</small></a><nav aria-label="Navegação principal"><a href="#catalogo">Explorar projetos</a><a href="https://github.com/Jukamargo/projeto-apis" target="_blank" rel="noreferrer">Repositório ↗</a></nav></header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div><p class="eyebrow">05 / LABORATÓRIO DE REFERÊNCIAS</p><h1>Uma API.<br>Um universo de <em>ideias.</em></h1><p class="intro">Jogos, mundos e possibilidades conectados por código. Explore dez projetos e descubra o que dá para construir com dados de uma API.</p><a class="cta" href="#catalogo">Encontrar minha próxima inspiração <span aria-hidden="true">↓</span></a></div>
+        <div class="code-card" aria-label="Coleção de dez projetos sobre quatro temas"><div class="code-header"><span>● ● ●</span> explore.js</div><pre><span class="code-purple">const</span> possibilidades = {
+  projetos: <span class="code-green">10</span>,
+  temas: [
+    <span class="code-green">"jogos"</span>,
+    <span class="code-green">"pokémon"</span>,
+    <span class="code-green">"rpg e cartas"</span>,
+    <span class="code-green">"anime"</span>
+  ],
+  próximoPasso: <span class="code-green">"criar"</span>
+};</pre><div class="code-caption"><span class="dot"></span> curiosidade é o ponto de partida</div></div>
+      </section>
+      <section id="catalogo" aria-labelledby="catalog-title">
+        <div class="section-heading"><div><p class="eyebrow">CÓDIGO ABERTO, IDEIAS EM MOVIMENTO</p><h2 id="catalog-title">Explore a coleção<span>10</span></h2></div><p>Referências para aprender na prática.</p></div>
+        <div class="toolbar" id="filters" hidden><div class="search"><label for="search" class="sr-only">Buscar projetos, tecnologias ou APIs</label><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Busque por projeto, tecnologia ou API..."></div><label for="theme" class="sr-only">Filtrar por tema</label><select id="theme"><option value="all">Todos os temas</option><option value="jogos">Jogos</option><option value="pokemon">Pokémon</option><option value="rpg">RPG e cartas</option><option value="anime">Anime</option></select><button id="clear" type="button">Limpar filtros</button></div>
+        <p class="result-count" id="result-count" role="status">10 projetos na coleção</p>
+        <div class="project-grid">{{PROJECTS}}</div>
+        <div class="empty" id="empty" hidden><h3>Nenhum projeto encontrado.</h3><p>Tente outra tecnologia, API ou tema.</p></div>
+        <noscript><p class="noscript">Todos os projetos estão disponíveis abaixo. Ative o JavaScript para usar os filtros.</p></noscript>
+      </section>
+      <aside class="about"><span aria-hidden="true">↗</span><div><h2>Uma coleção para estudar e experimentar.</h2><p>As descrições vêm da pesquisa deste repositório. Cada link abre o código do projeto original; a execução e as credenciais de APIs dependem de cada projeto.</p></div><a href="/projetos_github_com_apis.md" download>Ler pesquisa completa ↓</a></aside>
+    </main>
+    <footer><span>Projeto APIs <span aria-hidden="true">·</span> estudos de Front-End</span><a href="https://github.com/Jukamargo/frameworks-frontend" target="_blank" rel="noreferrer">Conheça os outros projetos ↗</a></footer>
+  </div>
+</body>
+</html>
